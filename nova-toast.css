@@ -1,0 +1,149 @@
+:root {
+    /* Light Theme Variables */
+    --n-bg-light: rgba(255, 255, 255, 0.96);
+    --n-text-light: #171717;
+
+    /* Dark Theme Variables */
+    --n-bg-dark: rgba(23, 23, 23, 0.98);
+    --n-text-dark: #f5f5f5;
+
+    /* Shared Variables */
+    --n-border: rgba(0, 0, 0, 0.08);
+    --n-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --n-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --n-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Container Structure */
+.nova-group {
+    position: fixed;
+    z-index: 9999;
+    display: flex;
+    gap: 12px;
+    padding: 20px;
+    pointer-events: none;
+    perspective: 1000px;
+}
+
+/* Position Definitions */
+.pos-top-left      { top: 0; left: 0; flex-direction: column; align-items: flex-start; }
+.pos-top-center    { top: 0; left: 50%; transform: translateX(-50%); flex-direction: column; align-items: center; }
+.pos-top-right     { top: 0; right: 0; flex-direction: column; align-items: flex-end; }
+.pos-bottom-left   { bottom: 0; left: 0; flex-direction: column-reverse; align-items: flex-start; }
+.pos-bottom-center { bottom: 0; left: 50%; transform: translateX(-50%); flex-direction: column-reverse; align-items: center; }
+.pos-bottom-right  { bottom: 0; right: 0; flex-direction: column-reverse; align-items: flex-end; }
+
+/* Main Toast Card */
+.nova-toast {
+    pointer-events: auto;
+    width: 360px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-family: var(--n-font);
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--n-border);
+    box-shadow: var(--n-shadow);
+    transition: all 0.5s var(--n-ease);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+/* Stacking Effect */
+.nova-toast:not(:last-child) {
+    transform: scale(0.94);
+    opacity: 0.6;
+    filter: blur(0.5px);
+}
+
+/* Themes */
+.theme-light { background: var(--n-bg-light); color: var(--n-text-light); }
+.theme-dark { background: var(--n-bg-dark); color: var(--n-text-dark); border-color: rgba(255,255,255,0.1); }
+
+/* Progress Bar */
+.nova-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.nova-progress-bar {
+    height: 100%;
+    width: 100%;
+    background: currentColor;
+    opacity: 0.3;
+    transform-origin: left;
+    animation: nova-shrink linear forwards;
+}
+
+/* Pause animation on hover */
+.nova-toast:hover .nova-progress-bar {
+    animation-play-state: paused;
+}
+
+@keyframes nova-shrink {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+/* Spinner for Loading State */
+.nova-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: nova-spin 0.75s linear infinite;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+@keyframes nova-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Action Buttons */
+.nova-action { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.nova-btn {
+    background: rgba(0,0,0,0.06);
+    border: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    color: inherit;
+    transition: background 0.2s;
+}
+.theme-dark .nova-btn { background: rgba(255,255,255,0.1); }
+.nova-btn:hover { background: rgba(0,0,0,0.1); }
+
+/* Type Colors (Success, Error, Warning, Info) */
+.type-success { color: #15803d; } .theme-dark.type-success { color: #4ade80; }
+.type-error   { color: #be123c; } .theme-dark.type-error   { color: #fb7185; }
+.type-warning { color: #92400e; } .theme-dark.type-warning { color: #fbbf24; }
+.type-info    { color: #1e40af; } .theme-dark.type-info    { color: #60a5fa; }
+.type-loading { color: #6b7280; }
+
+/* Entrance Animations */
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 0.9; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+.anim-bounce.new { animation: bounceIn 0.5s var(--n-ease) forwards; }
+
+@keyframes tada {
+    0% { transform: scale3d(1, 1, 1); }
+    10%, 20% { transform: scale3d(0.9, 0.9, 0.9) rotate3d(0, 0, 1, -3deg); }
+    30%, 50%, 70%, 90% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg); }
+    100% { transform: scale3d(1, 1, 1); }
+}
+.anim-tada.new { animation: tada 0.8s ease forwards; opacity: 1; }
